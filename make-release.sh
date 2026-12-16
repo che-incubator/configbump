@@ -59,7 +59,7 @@ bump_version () {
   update_versioned_files $NEXT_VERSION
 
   if [[ ${NOCOMMIT} -eq 0 ]]; then
-    COMMIT_MSG="chore: release: bump to ${NEXT_VERSION} in ${BUMP_BRANCH}"
+    COMMIT_MSG="chore(release): bump to ${NEXT_VERSION} in ${BUMP_BRANCH}"
     git commit -asm "${COMMIT_MSG}"
     git pull origin "${BUMP_BRANCH}"
 
@@ -121,7 +121,7 @@ echo "${VERSION}" > VERSION
 
 # commit change into branch
 if [[ ${NOCOMMIT} -eq 0 ]]; then
-  COMMIT_MSG="chore: release: bump to ${VERSION} in ${BRANCH}"
+  COMMIT_MSG="chore(release): bump to ${VERSION} in ${BRANCH}"
   git status -s || true
   git commit -asm "${COMMIT_MSG}" || git diff || true
   git pull origin "${BRANCH}"
